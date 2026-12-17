@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Models and binaries (kept outside the repo)
+models/
+*.gguf
+ov_cache/
+.ov_cache/
+bin/
+
+# Results: raw.jsonl, manifest.json and summary.csv are committed (reports are rebuilt from them);
+# server logs are not
+results/**/logs/
+
+# Local settings
+.env
+.claude/settings.local.json
