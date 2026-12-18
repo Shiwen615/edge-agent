@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edgeagent"
+version = "0.1.0"
+description = "Run one LLM on dGPU, NPU and CPU of a Windows laptop; measure, run an agent, test placement policies."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.17.8",
+    "pre-commit>=3.7",
+]
+
+[project.scripts]
+edgeagent = "edgeagent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edgeagent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["edgeagent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "hw: requires real hardware (GPU/NPU); local only",
+]
